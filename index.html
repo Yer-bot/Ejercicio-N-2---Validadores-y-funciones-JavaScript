@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spa de Mascotas - Reserva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body>
+
+    <center>
+        <h1>Formulario de Citas para Mascotas</h1>
+    </center>
+
+    <form class="form" id="formulario" onsubmit="event.preventDefault();">
+        <div class="box">
+            <label for="mascot-name">Nombre Mascota</label>
+            <input type="text" id="mascot-name" required>
+
+            <label for="owner-name">Nombre Dueño</label>
+            <input type="text" id="owner-name" required>
+
+            <label for="phone">Teléfono:</label>
+            <input type="text" id="phone" required>
+        </div>
+
+        <div class="box-checkbox">
+            <label><input type="checkbox" id="unas" value="Corte de Uñas"> Corte de Uñas</label>
+            <label><input type="checkbox" id="oidos" value="Limpieza de Oídos"> Limpieza de Oídos</label>
+        </div>
+
+        <div class="box">
+            <select id="especie" required>
+                <option value="">Selecciona la especie de tu mascota</option>
+                <option value="perro">Perro</option>
+                <option value="gato">Gato</option>
+            </select>
+
+            <select id="tamano" required>
+                <option value="">Selecciona el tamaño de tu mascota</option>
+                <option value="pequeño">Pequeño</option>
+                <option value="mediano">Mediano</option>
+                <option value="grande">Grande</option>
+            </select>
+
+            <label for="date">Fecha de Cita:</label>
+            <input type="date" id="date" required>
+
+            <label for="hora-ingreso">Hora de Cita (Inicio):</label>
+            <input type="time" id="hora-ingreso" required>
+
+            <label for="hora-salida">Hora de Salida (Cierre):</label>
+            <input type="time" id="hora-salida" required>
+
+            <button type="button" onclick="validarFormularioCompleto()">Comprobar Datos</button>
+            <button type="button" onclick="verificarHorarios()">Verificar Horarios</button>
+        </div>
+    </form>
+
+    <div class="img-form" id="tarjeta-mascota" onmouseover="aplicarZoom(true)" onmouseout="aplicarZoom(false)">
+        <h2>Datos de la Cita</h2>
+        <ol id="lista-resultados">
+            <li>Los datos de tu reserva aparecerán aquí.</li>
+        </ol>
+    </div>
+
+</body>
+
+</html>
